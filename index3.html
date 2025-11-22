@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming Soon - Concore PMC</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- BASIC RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f4f4f4;
+            color: #1a1d23;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* =========================================
+           1. TOP ANIMATED TICKER BANNER
+        ========================================= */
+        .ticker-wrap {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            overflow: hidden;
+            height: 40px;
+            background-color: #000;
+            padding-left: 100%;
+            box-sizing: content-box;
+            z-index: 100;
+        }
+
+        .ticker {
+            display: inline-block;
+            height: 40px;
+            line-height: 40px;
+            white-space: nowrap;
+            padding-right: 100%;
+            box-sizing: content-box;
+            animation: ticker 30s linear infinite;
+        }
+
+        .ticker__item {
+            display: inline-block;
+            padding: 0 2rem;
+            font-size: 0.9rem;
+            color: #fff;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @keyframes ticker {
+            0% {
+                transform: translate3d(0, 0, 0);
+            }
+
+            100% {
+                transform: translate3d(-100%, 0, 0);
+            }
+        }
+
+
+        /* =========================================
+           2. MAIN HERO SECTION & RIPPLE GLOW
+        ========================================= */
+        .hero-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding-top: 60px;
+            /* Clear the ticker */
+            padding-bottom: 40px;
+            width: 100%;
+        }
+
+        .glow-container {
+            position: absolute;
+            top: 70%;
+            /* Centered better */
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        @keyframes radarRipple {
+            0% {
+                width: 300px;
+                height: 300px;
+                opacity: 0.8;
+                transform: translate(-50%, -50%) scale(0.8);
+                border-width: 2px;
+            }
+
+            100% {
+                width: 900px;
+                height: 900px;
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1.5);
+                border-width: 0px;
+            }
+        }
+
+        .glow-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 1) 20%, rgba(240, 240, 240, 0.5) 60%, transparent 100%);
+            box-shadow: 0 0 60px 30px rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            animation: radarRipple 4s infinite linear;
+            opacity: 0;
+        }
+
+        .gc-1 {
+            animation-delay: 0s;
+        }
+
+        .gc-2 {
+            animation-delay: 1s;
+        }
+
+        .gc-3 {
+            animation-delay: 2s;
+        }
+
+        .gc-4 {
+            animation-delay: 3s;
+        }
+
+
+        .content-box {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .logo-container {
+            margin-bottom: 30px;
+        }
+
+        /* Responsive Logo Image */
+        .logo {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .subtitle {
+            font-size: 2.1rem;
+            font-weight: 500;
+            color: #444;
+            margin-bottom: 5px;
+            line-height: 1.2;
+        }
+
+        .launch-info {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        .highlight-red {
+            color: #0000FF;
+        }
+
+        /* Main Content Text Paragraph */
+        .main-content p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #555;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+
+        /* =========================================
+           3. THE COUNTDOWN TIMER (Hidden in HTML but CSS kept)
+        ========================================= */
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .time-block {
+            text-align: center;
+            min-width: 90px;
+        }
+
+        .time-number {
+            display: block;
+            font-size: 5rem;
+            font-weight: 700;
+            line-height: 1;
+            color: #000;
+        }
+
+        .time-label {
+            font-size: 0.9rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        .colon {
+            font-size: 5rem;
+            font-weight: 300;
+            color: #aaa;
+            line-height: 0.8;
+            margin-top: -20px;
+        }
+
+        /* Footer Styles */
+        .footer-container {
+            padding: 30px 20px 50px 20px;
+            background: linear-gradient(to top, #f4f4f4 50%, transparent);
+            z-index: 10;
+            text-align: center;
+        }
+
+        .footer-headline {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.4;
+        }
+
+        .contact-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .icon-circle {
+            width: 50px;
+            height: 50px;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            color: #333;
+            background-color: #fff;
+        }
+
+        .contact-item:hover .icon-circle {
+            border-color: #0000FF;
+            color: #0000FF;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .contact-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            color: #222;
+        }
+
+        .contact-value {
+            color: #666;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .copyright {
+            width: 100%;
+            padding: 15px 0;
+            text-align: center;
+            background: #f5f5f5;
+            color: #555;
+            font-size: 14px;
+            border-top: 1px solid #ddd;
+        }
+
+        /* =========================================
+           RESPONSIVE MEDIA QUERIES
+        ========================================= */
+        @media (max-width: 768px) {
+
+            /* Shrink fonts for mobile */
+            .subtitle {
+                font-size: 1.4rem;
+            }
+
+            .launch-info {
+                font-size: 2.2rem;
+            }
+
+            /* Adjust countdown size if used */
+            .time-number {
+                font-size: 3rem;
+            }
+
+            .colon {
+                font-size: 3rem;
+                margin-top: -10px;
+            }
+
+            .time-block {
+                min-width: 60px;
+            }
+
+            /* Stack Footer Icons Vertically */
+            .contact-wrapper {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            /* Adjust Footer Padding */
+            .footer-container {
+                padding-bottom: 30px;
+            }
+
+            /* Adjust Animation Size */
+            @keyframes radarRipple {
+                0% {
+                    width: 200px;
+                    height: 200px;
+                    opacity: 0.8;
+                    transform: translate(-50%, -50%) scale(0.8);
+                }
+
+                100% {
+                    width: 500px;
+                    height: 500px;
+                    opacity: 0;
+                    transform: translate(-50%, -50%) scale(1.5);
+                }
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ticker-wrap">
+        <div class="ticker">
+            <span class="ticker__item">Concore PMC — Website Under Construction — Stay Tuned</span>
+            <span class="ticker__item">Concore PMC — Website Under Construction — Stay Tuned</span>
+            <span class="ticker__item">Concore PMC — Website Under Construction — Stay Tuned</span>
+            <span class="ticker__item">Concore PMC — Website Under Construction — Stay Tuned</span>
+        </div>
+    </div>
+
+
+    <main class="hero-section">
+
+        <div class="glow-container">
+            <div class="glow-circle gc-1"></div>
+            <div class="glow-circle gc-2"></div>
+            <div class="glow-circle gc-3"></div>
+            <div class="glow-circle gc-4"></div>
+        </div>
+
+        <div class="content-box">
+
+            <div class="logo-container">
+                <img class="logo" src="./asssets/concore_logo.svg" alt="Concore PMC" width="240" height="120">
+            </div>
+
+            <p class="subtitle">Website Currently</p>
+            <p class="launch-info">Under <span class="highlight-red">Construction</span></p>
+
+            <div class="main-content">
+                <p>Our website is currently under construction as we prepare a better experience for you. Stay connected
+                    for updates and exciting news coming soon!</p>
+            </div>
+
+        </div>
+    </main>
+
+
+    <footer class="footer-container">
+        <h2 class="footer-headline">Get ready for a new investment experience</h2>
+
+        <div class="contact-wrapper">
+            <div class="contact-item">
+                <div class="icon-circle"><i class="fas fa-map-marker-alt"></i></div>
+                <span class="contact-label">Location</span>
+                <span class="contact-value">Dubai, UAE</span>
+            </div>
+            <div class="contact-item">
+                <div class="icon-circle"><i class="fas fa-envelope"></i></div>
+                <span class="contact-label">Email</span>
+                <a href="mailto:info@marsholding.com" class="contact-value">info@concorepmc.com</a>
+            </div>
+            <div class="contact-item">
+                <div class="icon-circle"><i class="fas fa-phone-alt"></i></div>
+                <span class="contact-label">Phone</span>
+                <a href="tel:+97100000000" class="contact-value">+971 *** ****</a>
+            </div>
+        </div>
+
+    </footer>
+
+    <div class="copyright">
+        <p>© 2025 CONCORE PMC. All rights reserved.</p>
+    </div>
+
+    <script>
+        // I ADDED A SAFETY CHECK HERE:
+        // Since you have the countdown HTML commented out, the script would normally crash.
+        // This check ensures the script only runs if the element "days" actually exists in the HTML.
+
+        const dayElement = document.getElementById("days");
+
+        if (dayElement) {
+            // 1. Set the date we're counting down to (90 Days from now)
+            const targetDate = new Date();
+            targetDate.setDate(targetDate.getDate() + 90);
+
+            // 2. Update every 1 second
+            const x = setInterval(function () {
+
+                const now = new Date().getTime();
+                const distance = targetDate.getTime() - now;
+
+                // Calculate full Days, Hours, Minutes
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+                // Output the result
+                document.getElementById("days").innerHTML = (days < 10 ? "0" : "") + days;
+                document.getElementById("hours").innerHTML = (hours < 10 ? "0" : "") + hours;
+                document.getElementById("minutes").innerHTML = (minutes < 10 ? "0" : "") + minutes;
+
+                // If the count down is over
+                if (distance < 0) {
+                    clearInterval(x);
+                    document.getElementById("countdown").innerHTML = "<div class='brand-title'>WE ARE LIVE!</div>";
+                }
+            }, 1000);
+        }
+    </script>
+
+</body>
+
+</html>

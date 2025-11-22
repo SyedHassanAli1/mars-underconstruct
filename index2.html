@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming Soon - SASCO PMC</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- BASIC RESET & ELEGANT BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f8f9fa;
+            color: #1a1d23;
+            min-height: 100vh;
+            /* Prevent horizontal scroll, allow vertical if needed */
+            overflow-x: hidden;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* --- SOFT CANVAS BACKGROUND --- */
+        #bokeh-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, transparent 50%, rgba(0, 0, 0, 0.02) 100%);
+        }
+
+        /* --- SMOOTH ANIMATIONS --- */
+        @keyframes smoothFadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(40px);
+                filter: blur(5px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        /* --- NAVIGATION Header --- */
+        .top-nav {
+            padding: 40px 60px;
+            display: flex;
+            justify-content: flex-start;
+            /* Align logo left on desktop */
+            align-items: center;
+            animation: smoothFadeUp 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            z-index: 10;
+        }
+
+        .brand-logo {
+            /* Responsive logo width */
+            width: 200px;
+            height: auto;
+        }
+
+        /* --- MAIN HERO SECTION --- */
+        .hero-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 60px;
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+
+        .hero-content-wrapper {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 1300px;
+            animation: smoothFadeUp 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.3s forwards;
+            opacity: 0;
+            gap: 40px;
+            /* Add gap between title and text */
+        }
+
+        .big-title {
+            font-size: 3.5vw;
+            /* Slightly larger for impact */
+            font-weight: 800;
+            line-height: 0.9;
+            text-transform: uppercase;
+            color: #111;
+            flex: 1.5;
+        }
+
+        .big-title span {
+            display: block;
+            font-size: 2vw;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #555;
+            letter-spacing: 1px;
+        }
+
+        .side-text {
+            flex: 1;
+            text-align: left;
+            font-size: 1.15rem;
+            color: #666;
+            font-weight: 400;
+            line-height: 1.8;
+            max-width: 500px;
+            /* Prevent line length from getting too long to read */
+        }
+
+        /* --- FOOTER CONTACT SECTION --- */
+        .footer-container {
+            padding: 50px 20px;
+            background: linear-gradient(to top, #f8f9fa 50%, transparent);
+            z-index: 10;
+            width: 100%;
+        }
+
+        .footer-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 500;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            color: #444;
+            animation: smoothFadeUp 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.6s forwards;
+            opacity: 0;
+        }
+
+        .contact-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 70px;
+            flex-wrap: wrap;
+            animation: smoothFadeUp 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.8s forwards;
+            opacity: 0;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+            cursor: pointer;
+            opacity: 0.8;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-8px);
+            opacity: 1;
+        }
+
+        .icon-circle {
+            width: 55px;
+            height: 55px;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            transition: all 0.4s ease;
+            color: #F15A24;
+            /* Main Brand Color */
+            background-color: transparent;
+        }
+
+        .contact-item:hover .icon-circle {
+            border-color: #111;
+            color: #111;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .contact-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            color: #222;
+        }
+
+        .contact-value {
+            color: #666;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item:hover .contact-value {
+            color: #111;
+        }
+
+        .copyright {
+            width: 100%;
+            padding: 15px 0;
+            text-align: center;
+            background: #f5f5f5;
+            color: #555;
+            font-size: 14px;
+            border-top: 1px solid #ddd;
+            z-index: 10;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 992px) {
+            .top-nav {
+                padding: 30px 20px;
+                justify-content: center;
+                /* Center logo on smaller screens */
+            }
+
+            .brand-logo {
+                width: 160px;
+                /* Smaller logo */
+            }
+
+            .hero-section {
+                padding: 40px 20px;
+            }
+
+            .hero-content-wrapper {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 30px;
+            }
+
+            /* Typography Fixes: Switch from VW to REM for readability on mobile */
+            .big-title {
+                font-size: 3rem;
+                /* Fixed size, big and readable */
+                flex: unset;
+                width: 100%;
+            }
+
+            .big-title span {
+                font-size: 1.2rem;
+                margin-bottom: 10px;
+            }
+
+            .side-text {
+                text-align: center;
+                max-width: 100%;
+                font-size: 1rem;
+                padding: 0 10px;
+            }
+
+            .contact-wrapper {
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .big-title {
+                font-size: 2.2rem;
+                /* Even smaller for mobile phones */
+            }
+
+            .footer-container {
+                padding-bottom: 30px;
+            }
+
+            .contact-wrapper {
+                flex-direction: column;
+                /* Stack icons vertically on phone */
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="bokeh-canvas"></canvas>
+
+    <nav class="top-nav">
+        <img src="./asssets/sasco_logo.svg" alt="SASCO PMC" class="brand-logo">
+    </nav>
+
+    <main class="hero-section">
+        <div class="hero-content-wrapper">
+            <h1 class="big-title">
+                <span>Website Currently</span>
+                Under Construction
+            </h1>
+
+            <p class="side-text">
+                SASCO PMC is a trusted UAE-based project management consulting firm, providing governance, cost and risk
+                management, scheduling, and quality assurance. We ensure every project is delivered with precision and
+                proven expertise.
+            </p>
+        </div>
+    </main>
+
+    <footer class="footer-container">
+        <h2 class="footer-title">Get in touch while you wait</h2>
+
+        <div class="contact-wrapper">
+            <div class="contact-item">
+                <div class="icon-circle"><i class="fas fa-map-marker-alt"></i></div>
+                <span class="contact-label">Location</span>
+                <span class="contact-value">Dubai, UAE</span>
+            </div>
+            <div class="contact-item">
+                <div class="icon-circle"><i class="fas fa-envelope"></i></div>
+                <span class="contact-label">Email</span>
+                <a href="mailto:info@sascopmc.com" class="contact-value">info@sascopmc.com</a>
+            </div>
+            <div class="contact-item">
+                <div class="icon-circle"><i class="fas fa-phone-alt"></i></div>
+                <span class="contact-label">Phone</span>
+                <a href="tel:+97100000000" class="contact-value">+971 *** ****</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="copyright">
+        <p>© 2025 SASCO PMC. All rights reserved.</p>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('bokeh-canvas');
+        const ctx = canvas.getContext('2d');
+
+        // Handle canvas resizing
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+
+        let particlesArray;
+        const numberOfParticles = 50;
+
+        let mouse = {
+            x: null,
+            y: null,
+            radius: 200
+        }
+
+        window.addEventListener('mousemove', function (event) {
+            mouse.x = event.x;
+            mouse.y = event.y;
+        });
+
+        window.addEventListener('resize', function () {
+            resizeCanvas();
+            init();
+        });
+
+        // Bokeh Particle Class
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 80 + 20;
+                this.speedX = Math.random() * 0.4 - 0.2;
+                this.speedY = Math.random() * 0.4 - 0.2;
+                this.baseAlpha = Math.random() * 0.08 + 0.02;
+                this.alpha = this.baseAlpha;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x > canvas.width + this.size) this.x = 0 - this.size;
+                if (this.x < 0 - this.size) this.x = canvas.width + this.size;
+                if (this.y > canvas.height + this.size) this.y = 0 - this.size;
+                if (this.y < 0 - this.size) this.y = canvas.height + this.size;
+
+                // Mouse interaction
+                let dx = mouse.x - this.x;
+                let dy = mouse.y - this.y;
+                let distance = Math.sqrt(dx * dx + dy * dy);
+
+                if (distance < mouse.radius) {
+                    if (this.alpha < this.baseAlpha + 0.05) {
+                        this.alpha += 0.002;
+                    }
+                } else {
+                    if (this.alpha > this.baseAlpha) {
+                        this.alpha -= 0.002;
+                    }
+                }
+
+                this.draw();
+            }
+
+            draw() {
+                ctx.fillStyle = 'rgba(40, 40, 40,' + this.alpha + ')';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            particlesArray = [];
+            for (let i = 0; i < numberOfParticles; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            requestAnimationFrame(animate);
+        }
+
+        init();
+        animate();
+
+        window.addEventListener('mouseout', function () {
+            mouse.x = undefined;
+            mouse.y = undefined;
+        })
+    </script>
+
+</body>
+
+</html>

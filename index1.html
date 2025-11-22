@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming Soon - Mars Holding</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- BASIC RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #1a1d23;
+            color: #ffffff;
+            /* Changed to min-height so content grows if needed on small screens */
+            min-height: 100vh;
+            /* Allow vertical scroll if screen is too short, prevent horizontal */
+            overflow-x: hidden;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        /* --- ANIMATED GRID BACKGROUND --- */
+        .grid-container {
+            position: fixed;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            z-index: -1;
+            transition: transform 0.1s ease-out;
+            /* Prevent grid from capturing mouse events */
+            pointer-events: none; 
+        }
+
+        .grid-pattern {
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        /* --- ENTRANCE ANIMATION --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- HEADER & LOGO --- */
+        .header {
+            padding-top: 50px;
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out forwards;
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .logo {
+            max-width: 100%; /* Ensures logo doesn't overflow on tiny screens */
+            height: auto;
+        }
+
+        /* --- MAIN CONTENT --- */
+        .main-content {
+            text-align: center;
+            max-width: 800px;
+            padding: 20px;
+            animation: fadeInUp 0.8s ease-out 0.3s forwards;
+            opacity: 0;
+            position: relative;
+            z-index: 2;
+            /* Flex to center content vertically in the middle section */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* CONTINUOUS SHIMMER ANIMATION FOR TITLE */
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .main-content h1 {
+            font-size: 4rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            line-height: 1.1;
+
+            /* Gradient used for the shimmer effect */
+            background: linear-gradient(90deg,
+                    #ffffff 0%,
+                    #888888 50%,
+                    #ffffff 100%);
+            background-size: 200% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            text-fill-color: transparent;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite reverse;
+        }
+
+        .main-content p {
+            color: #b0b3b8;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            font-weight: 300;
+            max-width: 600px; /* Restrict width for readability */
+            margin-top: 10px;
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            padding: 40px 20px;
+            width: 100%;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.6s forwards;
+            opacity: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .icon-circle {
+            width: 60px;
+            height: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover .icon-circle {
+            border-color: #fff;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .contact-value {
+            color: #b0b3b8;
+            font-size: 14px;
+            font-weight: 300;
+            text-decoration: none;
+        }
+
+        .copyright {
+            width: 100%;
+            padding: 20px 0;
+            text-align: center;
+            background: #1a1d23;
+            color: #f5f5f5;
+            font-size: 13px;
+            border-top: 1px solid #363636;
+            z-index: 2;
+        }
+
+        /* --- RESPONSIVE DESIGN (Mobile & Tablet) --- */
+        @media (max-width: 768px) {
+            .header {
+                padding-top: 30px;
+            }
+
+            .main-content h1 {
+                font-size: 2.2rem; /* Smaller font for mobile */
+                margin-bottom: 15px;
+            }
+
+            .main-content p {
+                font-size: 1rem;
+                padding: 0 10px;
+            }
+
+            .footer {
+                gap: 30px; /* Reduce gap between items */
+                flex-direction: column; /* Stack items vertically */
+                padding-bottom: 30px;
+            }
+
+            .contact-item {
+                width: 100%;
+            }
+            
+            .icon-circle {
+                width: 50px; /* Slightly smaller icons */
+                height: 50px;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="grid-container" id="grid">
+        <div class="grid-pattern"></div>
+    </div>
+
+    <div class="header">
+        <div class="logo-container">
+            <img class="logo" src="./asssets/marsholding_logo.svg" alt="Mars Holding" width="100" height="80">
+        </div>
+    </div>
+
+    <div class="main-content">
+        <h1>Website Currently<br>Under Construction</h1>
+        <p>Our website is currently under construction as we prepare a better experience for you. Stay connected for updates and exciting news coming soon!</p>
+    </div>
+
+    <div class="footer">
+        <div class="contact-item">
+            <div class="icon-circle"><i class="fas fa-map-marker-alt"></i></div>
+            <span class="contact-label">Location</span>
+            <span class="contact-value">Dubai, UAE</span>
+        </div>
+        <div class="contact-item">
+            <div class="icon-circle"><i class="fas fa-envelope"></i></div>
+            <span class="contact-label">Email</span>
+            <a href="mailto:info@marsholding.com" class="contact-value">info@marsholding.com</a>
+        </div>
+        <div class="contact-item">
+            <div class="icon-circle"><i class="fas fa-phone-alt"></i></div>
+            <span class="contact-label">Phone</span>
+            <a href="tel:+97100000000" class="contact-value">+971 *** ****</a>
+        </div>
+    </div>
+
+    <div class="copyright">
+        <p>© 2025 Mars Holding. All rights reserved.</p>
+    </div>
+
+    <script>
+        document.addEventListener('mousemove', (e) => {
+            // Only run this effect on larger screens to improve mobile performance
+            if (window.innerWidth > 768) {
+                const grid = document.getElementById('grid');
+                const mouseX = e.clientX;
+                const mouseY = e.clientY;
+                const moveX = (window.innerWidth / 2 - mouseX) / 25;
+                const moveY = (window.innerHeight / 2 - mouseY) / 25;
+                grid.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            }
+        });
+    </script>
+
+</body>
+
+</html>
